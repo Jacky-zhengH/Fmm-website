@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import AtmosphereLyrics from './AtmosphereLyrics.vue'
+import Guestbook from './Guestbook.vue'
 import { Music } from './audio'
 import type { Playback } from './audio'
 import { warmChapterImage } from './chapter-images'
@@ -357,10 +358,14 @@ onUnmounted(() => {
   <div class="site" :class="{ 'capture-mode': capture, 'still': memory?.animations === false }" :data-phase="phase" :data-music-cue="musicCue">
     <a v-if="!capture" class="skip" href="#content">跳至正文</a>
     <header v-if="!capture" class="masthead page-width">
-      <a class="brand" href="/" aria-label="Midnight Letters 深夜来信，档案首页">
+      <a class="brand" href="/" aria-label="Midnight Letters 深夜来信，首页">
         <span class="brand-mark" aria-hidden="true"><i></i></span>
         <span>Midnight Letters<small>深夜来信</small></span>
       </a>
+      <nav v-if="archive" class="home-nav" aria-label="首页导航">
+        <a href="#guestbook">留言板</a>
+        <a href="#memory-archive">纪念档案</a>
+      </nav>
       <div v-if="musicTrack && ['opening', 'reading', 'finale', 'poster'].includes(phase)" class="audio-controls">
         <div class="track-info">
           <span>{{ musicTrack.title }}</span>
@@ -381,16 +386,21 @@ onUnmounted(() => {
     </header>
 
     <main id="content">
-      <section v-if="archive" class="archive page-width">
-        <div class="archive-copy">
-          <p class="kicker">MIDNIGHT LETTERS ARCHIVE</p>
-          <h1>深夜来信</h1>
-          <p>把值得记住的日子，写成信。</p>
-          <a v-if="memory && (!memory.draft || isDevelopment)"
-             class="action" :href="memoryPath">{{ memory.draft ? '预览 Nemu · 200 Days' : memory.title }}</a>
-          <p v-else-if="memory" class="hint">纪念信件将在定稿后收入档案。</p>
-        </div>
-      </section>
+      <template v-if="archive">
+        <Guestbook />
+        <section id="memory-archive" class="memory-archive page-width" aria-labelledby="memory-archive-title">
+          <h2 id="memory-archive-title">纪念档案</h2>
+          <a v-if="!memory?.draft || isDevelopment" class="memory-card" :href="memoryPath">
+            <img :src="`${memoryPath}images/nemu-with-sakura.webp`" width="1600" height="900" alt="" loading="lazy" decoding="async">
+            <span class="memory-card-copy">
+              <span class="memory-card-title">{{ memory?.title || 'Nemu · 200 Days' }}</span>
+              <span>写给芙芙的 200 天来信</span>
+              <span class="memory-card-link">打开来信 <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+          <p v-else class="hint">纪念信件将在定稿后收入档案。</p>
+        </section>
+      </template>
 
       <section v-else-if="memory && firstStage" class="arrival page-width">
         <div class="arrival-copy">
@@ -515,7 +525,7 @@ onUnmounted(() => {
     </main>
 
     <footer v-if="!capture" class="site-footer page-width">
-      <span>{{ archive ? '纪念档案' : (memory?.title || '深夜来信') }}</span>
+      <span>{{ archive ? '深夜来信' : (memory?.title || '深夜来信') }}</span>
       <span v-if="musicNotice" class="current-track" role="status">{{ musicNotice }}</span>
       <span>{{ memory?.displayDate || 'Midnight Letters' }}<span v-if="!archive"> · CST</span></span>
     </footer>

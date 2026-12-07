@@ -1,0 +1,5 @@
+/wrangler.local.jsonc
+/.dev.vars
+/.dev.vars.*
+/.wrangler/
+/local-media/

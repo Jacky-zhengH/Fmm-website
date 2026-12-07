@@ -1,6 +1,6 @@
 # Midnight Letters｜深夜来信
 
-一个用来收藏纪念信的静态网站。首页 `/` 是纪念档案，`/memories/nemu-200/` 是芙眠眠 Nemu 的 200 天特辑。特辑于北京时间 2026 年 11 月 28 日 00:00 自动解封。
+一个用来投递留言和收藏纪念信的网站。首页 `/` 包含留言板和纪念档案。`/memories/nemu-200/` 是芙眠眠 Nemu 的 200 天特辑，特辑于北京时间 2026 年 11 月 28 日 00:00 解封。
 
 ## 本地运行
 
@@ -11,13 +11,24 @@ npm ci
 npm run dev
 ```
 
-- [纪念档案](http://127.0.0.1:5173/)
+- [留言板与纪念档案](http://127.0.0.1:5173/)
 - [Nemu · 200 Days](http://127.0.0.1:5173/memories/nemu-200/)
 - [免登录预览](http://127.0.0.1:5173/memories/nemu-200/preview/)
 - [从零点前五秒开始预览](http://127.0.0.1:5173/memories/nemu-200/?at=2026-11-27T23%3A59%3A55%2B08%3A00)
 - [直接预览零点后的信封](http://127.0.0.1:5173/memories/nemu-200/?at=2026-11-28T00%3A00%3A01%2B08%3A00)
 
 模拟从 URL 指定的北京时间开始按实际经过时间推进。生产构建忽略 `at`。用 `npm run build` 检查类型并生成 `dist/`，然后用 `npm run preview` 预览生产产物。档案、特辑和免登录预览都有自己的 HTML，可以直接访问和刷新。
+
+## 留言板与主播收件箱
+
+访客可匿名写下最多 500 字的留言，默认私下投递，也可以自行选择申请公开。只有申请公开并通过审核的文字才显示在首页。主播可查看全部留言，站长还可公开、隐藏及导出 JSON。导出内容包含私信，应作为私有备份保存。
+
+留言存放在 Cloudflare D1。公开网页通过 Pages Functions 投递和读取已经公开的便签。收件箱在独立的 `workers.dev` Worker 上运行，由 Cloudflare Access 校验邮箱验证码。Worker 同时校验 Access 令牌及操作权限。
+
+1. 使用 `npm run build` 和 `node --experimental-strip-types --test tests/*.test.mjs` 验证。普通 Vite 预览可查看首页和来信。留言接口需要 Pages Functions 和 D1。
+2. 分别创建测试及生产 D1，并将 `migrations/` 中的迁移应用到对应数据库。先把 Pages 的 Preview 绑定 `GUESTBOOK_DB` 指向测试库。设置 `GUESTBOOK_ENABLED=true`、`TURNSTILE_SITE_KEY` 和 `TURNSTILE_HOSTNAME`，并设置 `TURNSTILE_SECRET_KEY` 和 `GUESTBOOK_RATE_SECRET` 为 Cloudflare Secrets。Turnstile Widget 的允许域名须与实际测试域名匹配，验证动作是 `guestbook`。生产保留单独的数据库、Widget 和密钥。[Pages 绑定](https://developers.cloudflare.com/pages/functions/bindings/) · [D1 迁移](https://developers.cloudflare.com/d1/reference/migrations/) · [Turnstile 域名配置](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/)
+3. 按 `workers/guestbook-inbox/wrangler.example.jsonc` 配置收件箱。启用该 Worker 的 Cloudflare Access，将邮箱验证码设为登录方式，只允许站长和主播的明确邮箱地址。设置该 Access 应用的 `ACCESS_TEAM_DOMAIN` 和 `ACCESS_AUD`，并将 `OWNER_EMAIL`、`STREAMER_EMAIL` 填为 Worker Secrets。测试收件箱只连接测试 D1。生产收件箱的 `GUESTBOOK_DB` 与 Pages 生产绑定指向同一生产 D1。保持版本预览 URL 关闭。[Worker 访问控制](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) · [邮箱验证码](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/)
+4. 在预览验证投递、审核、私信隔离、主播只读和导出后，确认两位授权人的邮箱及生产配置，再启用生产留言入口。配置未齐时留言入口保持关闭，既有纪念来信仍可浏览。也可将生产 Pages 的 `GUESTBOOK_ENABLED` 设为 `false` 后重新部署以关闭留言入口，收件箱仍可从 D1 读取已有数据。
 
 ## 替换信件、图片和音乐
 
