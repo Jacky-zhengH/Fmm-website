@@ -1,6 +1,7 @@
 # Midnight Letters 项目约定
 
 - `fmm-website` 是独立的 Vue 3 / TypeScript / Vite 网站，使用独立 Git 仓库。网站改动仅在本目录执行。远端是 `Jacky-zhengH/Fmm-website`，上线目标为 Cloudflare Pages。
+- 新会话先读 [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md) 并核对本机 Git、远端分支及 PR 状态。按记录的验收条件推进当前阶段。每阶段完成后更新交接页，记录实现提交、实际验证、部署环境、待确认事项及下一步，将已验证的检查点和交接记录推送到对应开发分支。
 - 静态入口是 `index.html`、`memories/nemu-200/index.html` 与 `memories/nemu-200/preview/index.html`。保留可直接访问和刷新的纪念链接。阅读、音乐、过场与海报逻辑放在 `src/`，活动内容放在 `public/memories/<活动>/`。
 - 正式正文、真实经历、署名、角色素材和音乐由用户确认。未确认的内容维持为草稿或预览。保留用户提供的原件，确认公开传播权后再加入公开构建。`local-media/` 用于原始文件和本机试听。
 - 倒计时基于含时区的绝对时间。开发模拟不得进入生产运行路径。拆信时开启单曲，阅读、落幕和海报沿用同一进度。配乐母文件保留在忽略的本机目录，站点使用用户选定的网页转码。尊重静音与减少动态效果偏好。
