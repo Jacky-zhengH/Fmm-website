@@ -41,25 +41,31 @@ export interface Bubble {
 }
 
 // The preview and exported image share the same measurements in 1080px coordinates.
-export function layout(rows: string[][], measure: (text: string, size: number) => number): Bubble[][] {
-  const result = rows.map((pair, i) => pair.map(value => {
+export type Measure = (text: string, size: number) => number
+
+export function layout(rows: string[][], measure: Measure, pairs = targets.map(n => [Number(n), Number(n)]), scale = 1): Bubble[][] {
+  const largest = Math.max(...pairs.flat())
+  const unit = Math.min(57, 400 / largest) * scale
+  const result = rows.map((pair, i) => pair.map((value, side) => {
     const text = value.trim().replace(/[\r\n]+/g, ' ')
-    const target = targets[i]
+    const target = pairs[i][side]
     const max = allowance(target)
-    const maxInk = Math.min(428, max * 40)
-    let size = 40
+    // Emoji fallback fonts can exceed one em even for a single grapheme.
+    const maxInk = Math.min(428, max * Math.max(50, unit))
+    let size = Math.min(48, Math.round(unit))
     while (size > 34 && measure(text, size) > maxInk) size--
     const ink = measure(text, size)
     let problem = ''
     if (!text) problem = '请填写这一句'
     else if (count(text) > max) problem = `建议 ${target} 字，最多 ${max} 字`
     else if (ink > maxInk) problem = '这句太宽了，请换个短说法'
-    const inside = problem ? target * 40 : Math.max(ink, target * 40)
+    const inside = Math.min(428, Math.max(problem ? 0 : ink, target * unit))
     return { text, size, width: Math.ceil(inside) + 52, problem }
   }))
   // Extend the next branch slightly if a previous phrase needed extra room.
-  for (let i = 1; i < 10; i++) {
+  for (let i = 1; i < rows.length - 2; i++) {
     result[i].forEach((bubble, side) => {
+      if (pairs[i][side] <= pairs[i - 1][side]) return
       bubble.width = Math.min(480, Math.max(bubble.width, result[i - 1][side].width + 10))
     })
   }
