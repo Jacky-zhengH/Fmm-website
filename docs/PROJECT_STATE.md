@@ -4,13 +4,23 @@
 
 ## 圣诞工坊与简版主页
 
+### P2 文字版待评审
+
+2026-12-23，`codex/christmas-workshop` 的 `789244c` 已推送，关联 [Issue #8](https://github.com/Jacky-zhengH/Fmm-website/issues/8) 和 [草稿 PR #9](https://github.com/Jacky-zhengH/Fmm-website/pull/9)。[分支预览](https://codex-christmas-workshop.fmm-website.pages.dev/christmas/) 沿用 Access 保护，正式站仍为 P1。是否发布由用户确认。
+
+- `src/christmas/formats.ts` 提供四类 12 款模板与对应示例。支持逐格填、改写和粘贴自动排版。切换前可以试排，保留文字时不丢弃写过的树冠和树干。宽高及三款信纸可独立调整。画布加入吊签、贴纸和带邮戳的寄语便笺。没有引入微信或参考感谢信原图。
+- 构建与 16 项测试通过。本机 Edge 开发预览检查倒计时边界，最终生产构建在 320、390、1280 像素宽度实测首页、工坊刷新、换画风、超长保护、混排与表情、粘贴及 PNG 下载。12 款均实际生成 1080 × 1920 PNG。390 和 1280 宽度复查纪念信直达、拆信、静音、章节与海报。
+- 本机查看 `local-media/p2-before-after.jpg`、`p2-styles.jpg` 和 `p2-formats.jpg`。脚本 `p2-qa.cjs` 和 `p2-compare.cjs` 也仅在本机保留。待确认视觉细节与微信真机保存。P3 手写、挂件树及后续互动收件未接入。
+
+### P1 公开版
+
 2026-12-23，P1 已按用户要求公开上线。`codex/christmas-workshop` 从 `43d9ede` 建立，功能提交 `fb7b52f` 与交接提交 `cfe89fd` 已通过 [PR #7](https://github.com/Jacky-zhengH/Fmm-website/pull/7) 合并至 `main` 的 `cf3f40e`，关联 [Issue #6](https://github.com/Jacky-zhengH/Fmm-website/issues/6)。
 
 - 分享给朋友使用 [正式主页](https://fmm-website.pages.dev/) 和 [圣诞贺卡工坊](https://fmm-website.pages.dev/christmas/)。[原纪念信](https://fmm-website.pages.dev/memories/nemu-200/) 继续沿用旧地址。正式站无需 Access 登录。开发分支预览保留访问保护。
 - 生产验证使用全新 Edge 会话，在 390 和 1280 像素宽度下核对首页、活动页和原纪念信均返回 200，无登录跳转。实测由首页进入、直达及刷新工坊、修改气泡、下载 1080 × 1920 PNG 和打开原信封。
 - 实现位于 `index.html`、`src/home.css`、`src/night.css`、`christmas/index.html` 与 `src/christmas/`。多入口独立构建。P1 支持 10 层树冠加 2 层树干、两列输入、实时预览、落款、重填、超长提示与本地高清 PNG。刷新会丢失输入。首页无留言接口和投递控件。
 - `npm.cmd run build` 与 `node --experimental-strip-types --test tests/*.test.mjs` 通过，12 项测试。Edge 本机开发及生产构建预览均在 320、390、1280 像素宽度通过首页跳转、直达刷新、改字、错误提示、重置及实际下载检查，PNG 为 1080 × 1920。390 和 1280 宽度验证原信解封、预览、拆信、静音、六章、两款海报和三种尺寸。开发环境测试倒计时边界。仅本机保留 `local-media/p1-qa.cjs` 和 `local-media/christmas-sample.png`。
-- 微信内置浏览器真机长按保存仍待确认。P2 计划扩展四类字数模板、自动排版和换画风。P3 为手写与挂件树，P4 为互动收件与免登录撤回，P5 为举报、清理和正式运营。后续功能均未接入。
+- P1 不含后续阶段的功能。P4 计划互动收件与免登录撤回，P5 计划举报、清理和正式运营。
 
 ## 后续工作说明
 
