@@ -1,6 +1,12 @@
 # Midnight Letters｜深夜来信
 
-一个用来收藏纪念信的静态网站。首页 `/` 是纪念档案，`/memories/nemu-200/` 是芙眠眠 Nemu 的 200 天特辑。特辑于北京时间 2026 年 11 月 28 日 00:00 自动解封。
+首页 `/` 提供圣诞贺卡工坊和纪念档案。留言板暂时只展示外观，不受理投递。`/memories/nemu-200/` 是芙眠眠 Nemu 的 200 天特辑。特辑于北京时间 2026 年 11 月 28 日 00:00 自动解封。开发分支的验收记录见 [项目接续记录](docs/PROJECT_STATE.md)。
+
+## 圣诞贺卡工坊
+
+从首页点击「制作贺卡」，或直接访问 `/christmas/`。当前提供一款经典对话树。左右各一句，前十行建议每侧从 1 字写到 10 字，最后两行每侧约 2 字。可在示例上改写，也可以清空重填，树下寄语或落款选填。字数可少量浮动，空白或过长的句子会标出位置。
+
+选择「预览并保存贺图」下载 1080 × 1920 PNG，手机上也可尝试长按原图保存。文字和图片只在本页处理，刷新前请保存。当前版本不提供在线收件链接。
 
 ## 本地运行
 
@@ -11,13 +17,14 @@ npm ci
 npm run dev
 ```
 
-- [纪念档案](http://127.0.0.1:5173/)
+- [深夜来信首页](http://127.0.0.1:5173/)
+- [圣诞贺卡工坊](http://127.0.0.1:5173/christmas/)
 - [Nemu · 200 Days](http://127.0.0.1:5173/memories/nemu-200/)
 - [免登录预览](http://127.0.0.1:5173/memories/nemu-200/preview/)
 - [从零点前五秒开始预览](http://127.0.0.1:5173/memories/nemu-200/?at=2026-11-27T23%3A59%3A55%2B08%3A00)
 - [直接预览零点后的信封](http://127.0.0.1:5173/memories/nemu-200/?at=2026-11-28T00%3A00%3A01%2B08%3A00)
 
-模拟从 URL 指定的北京时间开始按实际经过时间推进。生产构建忽略 `at`。用 `npm run build` 检查类型并生成 `dist/`，然后用 `npm run preview` 预览生产产物。档案、特辑和免登录预览都有自己的 HTML，可以直接访问和刷新。
+模拟从 URL 指定的北京时间开始按实际经过时间推进。生产构建忽略 `at`。运行 `node --experimental-strip-types --test tests/*.test.mjs` 验证排版、时钟和歌词。用 `npm run build` 检查类型并生成 `dist/`，然后用 `npm run preview` 预览生产产物。首页、圣诞工坊、特辑和免登录预览都有自己的 HTML，可以直接访问和刷新。
 
 ## 替换信件、图片和音乐
 
@@ -67,7 +74,7 @@ npm run dev
 
 1. 将可公开发布的源码推送到 GitHub 仓库。Cloudflare 控制台中打开 **Workers & Pages → Create application → Pages → Connect to Git**，授权 Cloudflare 访问 `Jacky-zhengH/Fmm-website`。Git 集成会在生产分支更新时构建。[Cloudflare Git 集成](https://developers.cloudflare.com/pages/get-started/git-integration/)
 2. 选择 Vue/Vite，Production branch 填 `main`，Build command 填 `npm run build`，Build output directory 填 `dist`，Root directory 留空。`.node-version` 选择 Node.js 22 LTS。需要手动指定时，设置 `NODE_VERSION=22`。[Cloudflare 构建环境](https://developers.cloudflare.com/pages/configuration/build-image/)
-3. 确定 `pages.dev` 域名后，将其 HTTPS 来源设为构建环境变量 `SITE_ORIGIN`（无需尾部斜线），再部署以生成绝对分享图片地址。部署后检查两条路由及刷新、分享卡片、手机播放和海报保存，并用中国大陆网络验证访问。发送给收信人的链接使用 `/memories/nemu-200/`。
+3. 确定 `pages.dev` 域名后，将其 HTTPS 来源设为构建环境变量 `SITE_ORIGIN`（无需尾部斜线），再部署以生成绝对分享图片地址。部署后检查四个入口直达及刷新、分享卡片、手机播放和海报保存，并用中国大陆网络验证访问。发送给纪念信收信人的链接使用 `/memories/nemu-200/`。
 
 内测分支固定为 `codex/internal-review`。Cloudflare Pages 构建注入的 `CF_PAGES_BRANCH` 与分支完全一致时，预览域名下的 `/memories/nemu-200/` 直接进入已解封的信封，沿用正式的拆信、阅读和海报流程。搭建分支预览前在 Cloudflare Pages 启用 Access 并核实未登录访客会被拦截。本机可在运行 `npm run build` 前将 `CF_PAGES_BRANCH` 设为该分支值，构建后清除该变量，再用 `npm run preview` 查看产物。[Cloudflare 预览访问设置](https://developers.cloudflare.com/pages/configuration/preview-deployments/#customize-preview-deployments-access)
 

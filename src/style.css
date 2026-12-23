@@ -118,9 +118,7 @@ button.envelope-button:hover .envelope, button.envelope-button:focus-visible .en
 
 .site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem 1.3rem; min-height: 66px; padding-block: 0.9rem max(0.9rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.78rem; letter-spacing: 0.09em; }
 .current-track { color: var(--brass); }
-.archive { min-height: min(69svh, 670px); display: grid; align-items: center; padding: clamp(1.5rem, 7vw, 6rem); margin-block: 1.5rem; border: 1px solid var(--rule); background: linear-gradient(90deg, #0c121bd9, transparent 90%), url('/share-cover.webp') center / cover; }
-.archive h1, .poster-controls h1 { font: 400 clamp(2.75rem, 6vw, 5.25rem)/1.15 var(--serif); letter-spacing: 0.08em; margin: 0.19em 0 0.3em; }
-.archive .action { margin-top: 1rem; }
+.poster-controls h1 { font: 400 clamp(2.75rem, 6vw, 5.25rem)/1.15 var(--serif); letter-spacing: 0.08em; margin: 0.19em 0 0.3em; }
 .center-message { padding-block: 4rem; text-align: center; }
 .center-message h1 { font: 400 1.55rem/1.5 var(--serif); }
 
