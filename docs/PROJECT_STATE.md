@@ -4,12 +4,13 @@
 
 ## 圣诞工坊与简版主页
 
-2026-12-23，`codex/christmas-workshop` 从 `origin/main` 的 `43d9ede` 建立，P1 实现提交 `fb7b52f`。关联 [Issue #6](https://github.com/Jacky-zhengH/Fmm-website/issues/6) 和 [草稿 PR #7](https://github.com/Jacky-zhengH/Fmm-website/pull/7)。未合并到正式站。
+2026-12-23，P1 已按用户要求公开上线。`codex/christmas-workshop` 从 `43d9ede` 建立，功能提交 `fb7b52f` 与交接提交 `cfe89fd` 已通过 [PR #7](https://github.com/Jacky-zhengH/Fmm-website/pull/7) 合并至 `main` 的 `cf3f40e`，关联 [Issue #6](https://github.com/Jacky-zhengH/Fmm-website/issues/6)。
 
-- Cloudflare 已为实现提交生成 [受保护的预览](https://3227fbdb.fmm-website.pages.dev/)。开发分支的 [主页](https://codex-christmas-workshop.fmm-website.pages.dev/) 和 [工坊](https://codex-christmas-workshop.fmm-website.pages.dev/christmas/) 对未登录访客跳转到 Cloudflare Access。正式主站为 `https://fmm-website.pages.dev/`，活动路径为 `/christmas/`，旧来信为 `/memories/nemu-200/`。
+- 分享给朋友使用 [正式主页](https://fmm-website.pages.dev/) 和 [圣诞贺卡工坊](https://fmm-website.pages.dev/christmas/)。[原纪念信](https://fmm-website.pages.dev/memories/nemu-200/) 继续沿用旧地址。正式站无需 Access 登录。开发分支预览保留访问保护。
+- 生产验证使用全新 Edge 会话，在 390 和 1280 像素宽度下核对首页、活动页和原纪念信均返回 200，无登录跳转。实测由首页进入、直达及刷新工坊、修改气泡、下载 1080 × 1920 PNG 和打开原信封。
 - 实现位于 `index.html`、`src/home.css`、`src/night.css`、`christmas/index.html` 与 `src/christmas/`。多入口独立构建。P1 支持 10 层树冠加 2 层树干、两列输入、实时预览、落款、重填、超长提示与本地高清 PNG。刷新会丢失输入。首页无留言接口和投递控件。
 - `npm.cmd run build` 与 `node --experimental-strip-types --test tests/*.test.mjs` 通过，12 项测试。Edge 本机开发及生产构建预览均在 320、390、1280 像素宽度通过首页跳转、直达刷新、改字、错误提示、重置及实际下载检查，PNG 为 1080 × 1920。390 和 1280 宽度验证原信解封、预览、拆信、静音、六章、两款海报和三种尺寸。开发环境测试倒计时边界。仅本机保留 `local-media/p1-qa.cjs` 和 `local-media/christmas-sample.png`。
-- 待确认微信真机长按保存、受保护预览登录后的效果和 P1 视觉验收。下一阶段 P2 拟扩展四类字数模板、自动排版和换画风。P3 为手写与挂件树，P4 为互动收件与免登录撤回，P5 为举报、清理和正式运营。后续功能均未接入。
+- 微信内置浏览器真机长按保存仍待确认。P2 计划扩展四类字数模板、自动排版和换画风。P3 为手写与挂件树，P4 为互动收件与免登录撤回，P5 为举报、清理和正式运营。后续功能均未接入。
 
 ## 后续工作说明
 
@@ -21,7 +22,7 @@
 | --- | --- | --- |
 | 1. 实现与本机联调 | **已完成。** 2026-12-08 的实现提交 `f5beed8` 已推送到 `codex/guestbook`，对应 [草稿 PR #5](https://github.com/Jacky-zhengH/Fmm-website/pull/5)。Cloudflare 已为该提交生成 [受保护的页面预览](https://c673fa78.fmm-website.pages.dev/)。 | Vite 构建、16 项自动化测试、Pages Functions 编译、收件箱 Worker 构建预演和本机集成验证均通过。 |
 | 2. 云端测试环境验收 | **待配置。本阶段留待后续。** 页面预览已部署，使用真实云端测试库和验证码的投稿及收件箱流程待验收。 | 恢复 Cloudflare 授权，在独立测试 D1 应用迁移，绑定 Pages Preview 和测试收件箱，配置测试域名的 Turnstile 和 Access。实测手机投稿、断网重试、私信隔离、站长审核和导出、主播只读及拒绝未授权邮箱。 |
-| 3. 正式上线 | **待确认。** 正式 `main` 已核实仍是 `43d9ede`，保持 [Nemu 200 天来信](https://fmm-website.pages.dev/memories/nemu-200/) 基线。 | 云端验收通过后，确认站长及主播邮箱、正式发布和生产配置。迁移并绑定独立生产 D1，配置 Access 和 Turnstile，启用 `GUESTBOOK_ENABLED` 并实测正式地址。 |
+| 3. 正式上线 | **待确认。** 圣诞 P1 已公开，主页留言板仍为静态占位，未启用投稿。 | 云端验收通过后再单独确认留言板发布。保留现有圣诞与纪念信入口，迁移并绑定独立生产 D1，配置 Access 和 Turnstile，启用 `GUESTBOOK_ENABLED` 并实测正式地址。 |
 
 已经确认的功能包括匿名文字投稿、可选昵称、正文最多 500 字、默认私下投递、主动申请公开后由站长审核。主播可查看和翻页，站长可以审核、隐藏和导出 JSON。公共列表只返回获准公开的留言。200 天来信继续沿用既有路径。
 
