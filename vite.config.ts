@@ -95,6 +95,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
       rollupOptions: {
         input: {
           archive: 'index.html',
+          christmas: 'christmas/index.html',
           nemu200: 'memories/nemu-200/index.html',
           nemu200Preview: 'memories/nemu-200/preview/index.html',
         },

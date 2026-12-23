@@ -5,18 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0c1425">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="description" content="深夜来信，收藏写给特别日子的纪念信件。">
+    <meta name="description" content="来深夜来信做一棵圣诞对话树，或读一封写给芙芙的纪念信。">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Midnight Letters｜深夜来信">
     <meta property="og:title" content="Midnight Letters｜深夜来信">
-    <meta property="og:description" content="写给特别日子的纪念信件。">
+    <meta property="og:description" content="用两个人的对话做一棵圣诞树，收藏写给特别日子的信。">
     <meta property="og:image" content="%SITE_ORIGIN%/share-cover.webp">
     <meta property="og:image:alt" content="深夜来信的月夜星空封面">
     <title>Midnight Letters｜深夜来信</title>
+    <link rel="stylesheet" href="/src/night.css">
+    <link rel="stylesheet" href="/src/home.css">
   </head>
   <body>
-    <div id="app"></div>
-    <noscript>请开启 JavaScript 阅读深夜来信。</noscript>
-    <script type="module" src="/src/main.ts"></script>
+    <header class="bar">
+      <a class="wordmark" href="/">Midnight Letters<small>深夜来信</small></a>
+      <nav aria-label="首页导航"><a href="/christmas/">节日活动</a><a href="#memory-archive">纪念档案</a></nav>
+    </header>
+    <main>
+      <a class="season" href="/christmas/">
+        <div>
+          <span class="eyebrow" lang="en">Christmas Post Office</span>
+          <h1>圣诞贺卡工坊</h1>
+          <p>把两个人的对话，拼成一棵圣诞树。</p>
+          <span class="gold">制作贺卡 <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <section id="guestbook" aria-label="留言板">
+        <div>
+          <h2>芙芙的<em>留言板</em></h2>
+          <p>给想说的话，留一个位置。</p>
+        </div>
+        <div class="board">
+          <div class="paper">
+            <span class="envelope" aria-hidden="true"><i>✦</i></span>
+            留言板暂未开放
+          </div>
+        </div>
+      </section>
+      <section id="memory-archive" aria-labelledby="archive-title">
+        <h2 id="archive-title">纪念档案</h2>
+        <a href="/memories/nemu-200/">
+          <img src="/memories/nemu-200/images/nemu-with-sakura.webp" alt="" width="96" height="60">
+          <span>Nemu · 200 Days<small>写给芙芙的 200 天来信</small></span>
+          <span class="read">打开来信 ↗</span>
+        </a>
+      </section>
+    </main>
   </body>
 </html>

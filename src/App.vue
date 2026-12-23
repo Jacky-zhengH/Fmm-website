@@ -5,7 +5,7 @@ import { Music } from './audio'
 import type { Playback } from './audio'
 import { warmChapterImage } from './chapter-images'
 import { clockFrom, getCountdown, isPublicReviewPath } from './clock'
-import { loadLetter, loadMemory, memoryAsset, memoryPath, memoryTrack } from './content'
+import { loadLetter, loadMemory, memoryAsset, memoryTrack } from './content'
 import type { Memory } from './content'
 import { parseBilingualLyrics } from './lyrics'
 import type { LyricCue } from './lyrics'
@@ -17,7 +17,6 @@ type Phase = 'loading' | 'waiting' | 'arriving' | 'ready' | 'opening' | 'reading
 
 declare const __LOCAL_DOCUMENT_AUDIO__: string
 declare const __INTERNAL_REVIEW__: boolean
-const archive = location.pathname === '/' || location.pathname === '/index.html'
 const isDevelopment = import.meta.env.DEV
 const localMusic = isDevelopment && typeof __LOCAL_DOCUMENT_AUDIO__ !== 'undefined' ? __LOCAL_DOCUMENT_AUDIO__ : ''
 const simulatedAt = isDevelopment ? new URLSearchParams(location.search).get('at') : null
@@ -324,7 +323,6 @@ onMounted(async () => {
   music.setVolume(volume.value)
   try {
     memory.value = await loadMemory()
-    if (archive) return
     const firstIllustration = memory.value.chapters.find(candidate => candidate.image)
     warmChapterImage(memoryAsset(firstIllustration?.image))
     if (!__INTERNAL_REVIEW__ && !isPublicReviewPath(location.pathname) && now() < Date.parse(memory.value.unlockAt)) {
@@ -381,18 +379,7 @@ onUnmounted(() => {
     </header>
 
     <main id="content">
-      <section v-if="archive" class="archive page-width">
-        <div class="archive-copy">
-          <p class="kicker">MIDNIGHT LETTERS ARCHIVE</p>
-          <h1>深夜来信</h1>
-          <p>把值得记住的日子，写成信。</p>
-          <a v-if="memory && (!memory.draft || isDevelopment)"
-             class="action" :href="memoryPath">{{ memory.draft ? '预览 Nemu · 200 Days' : memory.title }}</a>
-          <p v-else-if="memory" class="hint">纪念信件将在定稿后收入档案。</p>
-        </div>
-      </section>
-
-      <section v-else-if="memory && firstStage" class="arrival page-width">
+      <section v-if="memory && firstStage" class="arrival page-width">
         <div class="arrival-copy">
           <p class="kicker hero-kicker"><span></span>{{ memory.recipient }} · 纪念特辑</p>
           <h1 ref="heading" tabindex="-1" class="day-title" :aria-label="`第 ${day} 天`" :key="day">
@@ -515,9 +502,9 @@ onUnmounted(() => {
     </main>
 
     <footer v-if="!capture" class="site-footer page-width">
-      <span>{{ archive ? '纪念档案' : (memory?.title || '深夜来信') }}</span>
+      <span>{{ memory?.title || '深夜来信' }}</span>
       <span v-if="musicNotice" class="current-track" role="status">{{ musicNotice }}</span>
-      <span>{{ memory?.displayDate || 'Midnight Letters' }}<span v-if="!archive"> · CST</span></span>
+      <span>{{ memory?.displayDate || 'Midnight Letters' }} · CST</span>
     </footer>
   </div>
 </template>
