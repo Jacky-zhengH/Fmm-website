@@ -4,11 +4,12 @@
 
 ## 圣诞工坊与简版主页
 
-### 圣诞小芙特别篇待验收
+### 圣诞小芙特别篇已公开
 
-2026-12-24，分支 `codex/xiaofu-christmas-gift`，关联 [Issue #10](https://github.com/Jacky-zhengH/Fmm-website/issues/10) 和 [草稿 PR #11](https://github.com/Jacky-zhengH/Fmm-website/pull/11)。`cbfbdcf` 新增 `/christmas/2026/` 及 `src/gift/`，使用获准公开的三张桌宠表情副本，单独绘制帽子、雪景、礼盒和星星。点击播放约五秒，可重播，无日期限制。`accc33d` 增加横屏适配、工坊预览和六款信纸共用的可选邮票。二维码固定指向正式站，无个人数据。
+2026-12-24，分支 `codex/xiaofu-christmas-gift`，关联 [Issue #10](https://github.com/Jacky-zhengH/Fmm-website/issues/10) 和 [PR #11](https://github.com/Jacky-zhengH/Fmm-website/pull/11)。`cbfbdcf` 新增 `/christmas/2026/` 及 `src/gift/`，使用获准公开的三张桌宠表情副本，单独绘制帽子、雪景、礼盒和星星。点击播放约五秒，可重播，无日期限制。`accc33d` 增加横屏适配、工坊预览和六款信纸共用的可选邮票。二维码固定指向正式站，无个人数据。
 
-- Cloudflare 已部署 [分支预览](https://codex-xiaofu-christmas-gift.fmm-website.pages.dev/christmas/2026/)，匿名访问受 Access 保护。正式站仍为 P2，扫码暂时显示主页。待用户确认发布后复查正式页直达、微信长按识别与保存。
+- 用户确认发布后，PR #11 已合并至 `main` 的 `b7f6e61`，与验收提交 `d89cbd2` 文件树一致。[正式主页](https://fmm-website.pages.dev/)、[贺卡工坊](https://fmm-website.pages.dev/christmas/) 和 [拆礼盒](https://fmm-website.pages.dev/christmas/2026/) 均已公开。开发预览仍受 Access 保护。
+- 2026-12-24，使用 `local-media/gift-live.cjs` 解析发布前导出的 `stamp-card3.png` 并直达正式站。全新 Edge 会话（390、1280 像素）匿名打开及刷新均返回 200，拆礼盒后出现祝福和重播按钮。主页、工坊、纪念信和新版工坊下载通过。正式导出图 `local-media/gift-live.png` 为 1080 × 1920，解码地址一致，旧图无需重新制作。未用微信真机检查长按识别与保存。
 - 本机生产构建和 18 项测试通过。Edge 检查 320、390、横屏 820 和 1280 宽度，覆盖直达刷新、点礼盒、重复点击、键盘重播、减少动态效果。6 款信纸 × 12 款格式开启邮票与丝带生成画布，抽查双署名、头像、空寄语和 14 字寄语。OpenCV 从 6 张 1080 × 1920 PNG 及各自宽 720、540 的模拟压缩图读出同一目标。开发环境回归主页、纪念信解封边界、章节、静音按钮与三种海报尺寸，模拟媒体播放，未试听。
 - 本机 `local-media/` 保留 `xiaofu-christmas.html`（断网试玩通过）、`xiaofu-gift.mp4`、`xiaofu-gift.gif`、`gift-stamps.jpg` 和 `stamp-card3.png` 等样图。原始桌宠项目未改动。
 
