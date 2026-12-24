@@ -16,6 +16,10 @@
 
 模板和示例见 `src/christmas/formats.ts`，气泡测量见 `tree.ts`。预览与保存共用 `card.ts`、`journal.ts`、`ribbon.ts` 和 `personal.ts`。`src/christmas/art/` 包含三张由 ImageGen 生成的插画信纸及三张独立绘制的 SVG 简约信纸。
 
+## 小芙的圣诞礼物
+
+直接访问 `/christmas/2026/`，或在工坊点「预览礼物」。点击礼盒或按钮，约五秒后可再拆一次。无需登录，随时可玩。系统开启减少动态效果时直接显示结果。独立页面使用 `src/gift/` 中的三张桌宠表情和单独绘制的圣诞装饰。
+
 ## 本地运行
 
 推荐 Node.js 22 LTS（22.12 或以上）。在 `fmm-website` 目录运行以下命令。若 PowerShell 禁用 npm 脚本，使用 `npm.cmd` 替换 `npm`。
