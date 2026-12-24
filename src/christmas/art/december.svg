@@ -28,15 +28,21 @@
   </g>
   <use xlink:href="#seal" transform="translate(907 216) rotate(16)"/>
   <g fill="#b67d41">
-    <use xlink:href="#spark" transform="translate(422 315) scale(.45)"/>
-    <use xlink:href="#spark" transform="translate(664 305) scale(.55)"/>
+    <use xlink:href="#spark" transform="translate(356 325) scale(.48)"/>
+    <use xlink:href="#spark" transform="translate(714 317) scale(.58)"/>
     <use xlink:href="#spark" transform="translate(114 807) scale(.65)"/>
     <use xlink:href="#spark" transform="translate(930 638) scale(.7)"/>
     <use xlink:href="#spark" transform="translate(850 1509) scale(.5)"/>
   </g>
   <g transform="translate(540 344)" fill="none" stroke="#ac435b" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 0C-145 -114 -99 57 0 0C99 57 145 -114 0 0M-5 1Q-42 80 -136 40M5 1Q65 79 139 23" stroke-width="8"/>
-    <path d="M-7 5Q-38 53 -68 61M8 4Q45 65 101 64" stroke-width="3"/>
-    <circle r="12" fill="#ac435b"/>
+    <path d="M0 0C-191 -123 -163 65 0 0C163 65 191 -123 0 0M-5 1Q-42 80 -151 33M5 1Q65 79 151 23" stroke-width="8"/>
+    <path d="M-7 5Q-38 53 -78 51M8 4Q45 65 101 54" stroke-width="3"/>
+  </g>
+  <g transform="translate(540 337)" stroke-linejoin="round">
+    <path d="M0 -67L20 -23L65 -20L32 12L40 55L0 33L-40 55L-32 12L-65 -20L-20 -23Z" stroke="#fffdf5" stroke-width="15" fill="#fffdf5"/>
+    <path d="M0 -67L20 -23L65 -20L32 12L40 55L0 33L-40 55L-32 12L-65 -20L-20 -23Z" stroke="#ad683c" stroke-width="5" fill="#ffda81"/>
+    <path d="M0 0V-67L20 -23ZM0 0L65 -20L32 12ZM0 0L40 55L0 33ZM0 0L-40 55L-32 12ZM0 0L-65 -20L-20 -23Z" fill="#d8984f"/>
+    <path d="M0 -67L-20 -23L0 0ZM0 0L20 -23L65 -20Z" fill="#fff1b8"/>
+    <use xlink:href="#spark" transform="scale(.57)" fill="#fffdf5"/>
   </g>
 </svg>

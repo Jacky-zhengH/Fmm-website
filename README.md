@@ -12,7 +12,9 @@
 
 插画和简约信纸各 3 款。简约款可选「十二月笺」「松间初雪」「莓果针织」。所有信纸均可勾选半透明绕树丝带，或展开「左右署名与头像」单独为两侧添加名字和头像。每个名字最多 6 字，头像支持 10 MB 以内的 JPG、PNG、WebP，在本机居中裁切并以圆形显示。切换格式或清空对话保留这些设置，删除名字或点「移除头像」即可取消。
 
-模板和示例见 `src/christmas/formats.ts`，气泡测量见 `tree.ts`。预览与保存共用 `card.ts`、`journal.ts` 和 `personal.ts`。`src/christmas/art/` 包含三张由 ImageGen 生成的插画信纸及三张独立绘制的 SVG 简约信纸。
+开启丝带后，切换信纸会一起更换配色、织纹和绕法。丝带根据树冠宽度和行距调整折角，短树会在树干多绕一次。「十二月笺」的金色树顶星独立于丝带开关。
+
+模板和示例见 `src/christmas/formats.ts`，气泡测量见 `tree.ts`。预览与保存共用 `card.ts`、`journal.ts`、`ribbon.ts` 和 `personal.ts`。`src/christmas/art/` 包含三张由 ImageGen 生成的插画信纸及三张独立绘制的 SVG 简约信纸。
 
 ## 本地运行
 

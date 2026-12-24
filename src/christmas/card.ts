@@ -4,17 +4,18 @@ import night from './art/night.webp'
 import december from './art/december.svg'
 import pines from './art/pines.svg'
 import berry from './art/berry.svg'
-import { drawAuthor, drawRibbon, type Author } from './personal'
+import { drawAuthor, type Author } from './personal'
+import { drawRibbon } from './ribbon'
 import { margins, note, ruledNote } from './journal'
 import { layout, width, height } from './tree'
 
 export const styles = [
-  { name: '松绿铃铛', art: classic, left: '#acf08a', right: '#fffefa', ink: '#193d2e', accent: '#ae3940', gold: '#c58b3c' },
-  { name: '拼布手帐', art: paper, left: '#ffcec0', right: '#fff8e7', ink: '#66352e', accent: '#aa3e36', gold: '#be7245' },
-  { name: '蓝调雪夜', art: night, left: '#b6ddf8', right: '#fcf8ed', ink: '#15395a', accent: '#31587a', gold: '#f8cf85' },
-  { name: '十二月笺', art: december, left: '#f9d8df', right: '#fffdfb', ink: '#552c37', accent: '#a6465b', gold: '#b1845a', simple: true },
-  { name: '松间初雪', art: pines, left: '#c6e5d4', right: '#fffefa', ink: '#184537', accent: '#ad4638', gold: '#b38848', simple: true },
-  { name: '莓果针织', art: berry, left: '#ffded6', right: '#fffaed', ink: '#5b1626', accent: '#fff5de', gold: '#f0c589', simple: true },
+  { name: '松绿铃铛', ribbon: 'velvet' as const, art: classic, left: '#acf08a', right: '#fffefa', ink: '#193d2e', accent: '#ae3940', gold: '#c58b3c' },
+  { name: '拼布手帐', ribbon: 'gingham' as const, art: paper, left: '#ffcec0', right: '#fff8e7', ink: '#66352e', accent: '#aa3e36', gold: '#be7245' },
+  { name: '蓝调雪夜', ribbon: 'starlight' as const, art: night, left: '#b6ddf8', right: '#fcf8ed', ink: '#15395a', accent: '#31587a', gold: '#f8cf85' },
+  { name: '十二月笺', ribbon: 'rose' as const, art: december, left: '#f9d8df', right: '#fffdfb', ink: '#552c37', accent: '#a6465b', gold: '#b1845a', simple: true },
+  { name: '松间初雪', ribbon: 'pine' as const, art: pines, left: '#c6e5d4', right: '#fffefa', ink: '#184537', accent: '#ad4638', gold: '#b38848', simple: true },
+  { name: '莓果针织', ribbon: 'knit' as const, art: berry, left: '#ffded6', right: '#fffaed', ink: '#5b1626', accent: '#fff5de', gold: '#f0c589', simple: true },
 ]
 export type Style = typeof styles[number]
 const face = '"PingFang SC", "Microsoft YaHei", sans-serif'
@@ -30,7 +31,7 @@ export function measureInk(ctx: Pen) {
 export function drawCard(ctx: Pen, background: HTMLImageElement, style: Style, rows: string[][],
   pairs: number[][], signature: string, wide: number, tall: number, authors: Author[], ribbon: boolean) {
   const bubbles = layout(rows, measureInk(ctx), pairs, wide)
-  // The tallest bow ends at 382 and the note begins at 1635.
+  // Leave clearance between the topper and the note at every height.
   const step = 1065 * tall / (rows.length - 1)
   const ys = rows.map((_, i) => 1000 + (i - (rows.length - 1) / 2) * step)
   const half = Math.min(54, step * .392)
@@ -41,10 +42,10 @@ export function drawCard(ctx: Pen, background: HTMLImageElement, style: Style, r
   ctx.lineJoin = 'round'
   ctx.lineCap = 'round'
   const widths = bubbles.map(row => row.map(b => b.width))
-  if (ribbon) drawRibbon(ctx, ys, widths, style.art === night || style.art === berry ? '#ffce7b' : style.accent)
+  const folds = ribbon ? drawRibbon(ctx, ys, widths, style.ribbon) : []
   if (!style.simple) {
     margins(ctx, ys, widths, style.art === night, style.art === paper,
-      authors.map(a => Boolean(a.name.trim() || a.photo)))
+      authors.map(a => Boolean(a.name.trim() || a.photo)), folds)
   }
   authors.forEach((author, side) => drawAuthor(ctx, author, !!side, style.ink, style.gold))
   ctx.save()

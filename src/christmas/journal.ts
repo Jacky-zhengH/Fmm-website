@@ -66,7 +66,8 @@ function sticker(c: Pen, right: boolean, y: number) {
 }
 
 // Reserve the middle of each row for text, even after elastic expansion.
-export function margins(c: Pen, ys: number[], widths: number[][], night: boolean, paperStyle: boolean, signed: boolean[]) {
+export function margins(c: Pen, ys: number[], widths: number[][], night: boolean, paperStyle: boolean,
+  signed: boolean[], folds: { x: number, y: number }[]) {
   const gold = night ? '#f6d48d' : '#ba813b'
   const red = '#ab3941'
   if (!signed[0]) tag(c, false, gold, paperStyle ? red : '#306154')
@@ -74,7 +75,9 @@ export function margins(c: Pen, ys: number[], widths: number[][], night: boolean
   for (const side of [0, 1]) {
     const fits = (y: number, room: number, clearance: number) =>
       ys.every((cy, i) => Math.abs(cy - y) > clearance || widths[i][side] < room)
-    const stickerY = [side ? 782 : 666, 620, 900, 1080, 1510].find(y => fits(y, 315, 130))
+    const stickerX = side ? 965 : 115
+    const stickerY = [side ? 782 : 666, 620, 900, 1080, 1510].find(y =>
+      fits(y, 315, 130) && folds.every(p => Math.abs(p.x - stickerX) > 114 || Math.abs(p.y - y) > 164))
     if (stickerY) sticker(c, !!side, stickerY)
     for (let i = 0; i < 23; i++) {
       const y = 535 + i * 44 + side * 19
