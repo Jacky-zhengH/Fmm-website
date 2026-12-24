@@ -10,7 +10,9 @@
 
 选择「预览并保存贺图」下载 1080 × 1920 PNG，手机上也可尝试长按原图保存。文字和图片只在本页处理，刷新前请保存。当前版本不提供在线收件链接。
 
-模板和示例见 `src/christmas/formats.ts`，气泡测量见 `tree.ts`。预览与保存共用 `card.ts` 和 `journal.ts`。三张信纸由 ImageGen 生成，网页版本放在 `src/christmas/art/`。
+插画和简约信纸各 3 款。简约款可选「十二月笺」「松间初雪」「莓果针织」。所有信纸均可勾选半透明绕树丝带，或展开「左右署名与头像」单独为两侧添加名字和头像。每个名字最多 6 字，头像支持 10 MB 以内的 JPG、PNG、WebP，在本机居中裁切并以圆形显示。切换格式或清空对话保留这些设置，删除名字或点「移除头像」即可取消。
+
+模板和示例见 `src/christmas/formats.ts`，气泡测量见 `tree.ts`。预览与保存共用 `card.ts`、`journal.ts` 和 `personal.ts`。`src/christmas/art/` 包含三张由 ImageGen 生成的插画信纸及三张独立绘制的 SVG 简约信纸。
 
 ## 本地运行
 

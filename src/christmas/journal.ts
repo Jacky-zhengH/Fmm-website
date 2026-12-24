@@ -66,11 +66,11 @@ function sticker(c: Pen, right: boolean, y: number) {
 }
 
 // Reserve the middle of each row for text, even after elastic expansion.
-export function margins(c: Pen, ys: number[], widths: number[][], night: boolean, paperStyle: boolean) {
+export function margins(c: Pen, ys: number[], widths: number[][], night: boolean, paperStyle: boolean, signed: boolean[]) {
   const gold = night ? '#f6d48d' : '#ba813b'
   const red = '#ab3941'
-  tag(c, false, gold, paperStyle ? red : '#306154')
-  tag(c, true, gold, night ? '#3a638b' : red)
+  if (!signed[0]) tag(c, false, gold, paperStyle ? red : '#306154')
+  if (!signed[1]) tag(c, true, gold, night ? '#3a638b' : red)
   for (const side of [0, 1]) {
     const fits = (y: number, room: number, clearance: number) =>
       ys.every((cy, i) => Math.abs(cy - y) > clearance || widths[i][side] < room)
@@ -96,6 +96,24 @@ export function margins(c: Pen, ys: number[], widths: number[][], night: boolean
       c.restore()
     }
   }
+}
+
+export function ruledNote(c: Pen) {
+  c.save()
+  paper(c, 'M62 1653H1018V1794H62Z', '#fffdfc', '#8e5163')
+  line(c, 'M90 1762H990M139 1654V1792', '#d39ba5', 1.6)
+  paper(c, 'M112 1653V1613H309V1653Z', '#f7d7dd', '#8e5163')
+  c.fillStyle = '#793348'
+  c.font = '22px Georgia, serif'
+  c.fillText('F O R   Y O U', 210, 1634)
+  line(c, 'M944 1672V1619C944 1596 975 1596 975 1619V1691C975 1711 953 1711 953 1691V1624', '#904e60', 5)
+  c.translate(830, 1650)
+  c.rotate(.1)
+  c.fillStyle = '#ed9bae70'
+  c.fillRect(-90, -20, 180, 40)
+  for (let x = -90; x < 90; x += 20) c.fillRect(x, -20, 9, 40)
+  for (let y = -20; y < 20; y += 20) c.fillRect(-90, y, 180, 9)
+  c.restore()
 }
 
 export function note(c: Pen, text: string, accent: string) {

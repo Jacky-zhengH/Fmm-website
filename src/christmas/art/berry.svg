@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <pattern id="edge" width="72" height="64" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#ffedcc" stroke-width="5" d="M0 30L36 6L72 30L36 54Z M26 20L46 40M26 40L46 20"/>
+      <path d="M0 4L9 13M63 13L72 4M0 56L9 47M63 47L72 56" stroke="#deab7e" stroke-width="4"/>
+    </pattern>
+    <g id="petal" stroke="#ffefdc" fill="none" stroke-width="6">
+      <path d="M0 0V-89M-34 -60L0 -28L34 -60M-18 -74L0 -58L18 -74"/>
+      <path d="M-30 -89L-16 -75M-30 -75L-16 -89M30 -89L16 -75M30 -75L16 -89" stroke-width="4"/>
+    </g>
+    <g id="flake">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(90)"/>
+      <use xlink:href="#petal" transform="rotate(180)"/><use xlink:href="#petal" transform="rotate(270)"/>
+      <path d="M-65 -65L65 65M65 -65L-65 65M-65 -38V-65H-38M65 -38V-65H38M-65 38V65H-38M65 38V65H38" stroke="#efbb7b" stroke-width="6" fill="none"/>
+      <path d="M0 -21L21 0L0 21L-21 0Z" fill="#982236" stroke="#fff2dd" stroke-width="5"/>
+    </g>
+    <path id="heart" d="M0 17L-24 -7V-22H-8L0 -14L8 -22H24V-7Z" fill="#efbda3"/>
+  </defs>
+  <rect width="1080" height="1920" fill="#922337"/>
+  <path d="M25 108H1055M25 1812H1055M25 19H1055M25 1901H1055" fill="none" stroke="#ffedcc" stroke-dasharray="11 7" stroke-width="3"/>
+  <g fill="url(#edge)">
+    <rect width="1080" height="64" transform="translate(0 33)"/>
+    <rect width="1080" height="64" transform="translate(0 1827)"/>
+  </g>
+  <g font-family="Georgia,serif" text-anchor="middle" fill="#fff2dd">
+    <text x="540" y="223" font-size="92" font-style="italic">Merry Christmas</text>
+    <text x="540" y="1772" font-size="24" letter-spacing="7">WITH LOVE  ·  DEC 25</text>
+  </g>
+  <use xlink:href="#flake" transform="translate(540 335) scale(.85)"/>
+  <use xlink:href="#heart" transform="translate(390 333) scale(.7)"/>
+  <use xlink:href="#heart" transform="translate(690 333) scale(.7)"/>
+  <use xlink:href="#flake" transform="translate(150 705) scale(.33)"/>
+  <use xlink:href="#flake" transform="translate(930 705) scale(.33)"/>
+  <use xlink:href="#flake" transform="translate(107 1705) scale(.6)"/>
+  <use xlink:href="#flake" transform="translate(973 1705) scale(.6)"/>
+  <path d="M24 133V1786M1056 133V1786" stroke="#fed3af" stroke-width="3" stroke-dasharray="4 12"/>
+</svg>

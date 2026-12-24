@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
 import { drawCard, measureInk, styles } from './card'
+import { readAvatar, type Author } from './personal'
 import { formats, groups, parseDialogue, recommend, transfer } from './formats'
 import { count, height, sides, width, type Bubble } from './tree'
 
@@ -8,6 +9,29 @@ const format = shallowRef(formats[0])
 const style = shallowRef(styles[0])
 const rows = ref(format.value.lines.map(pair => pair.slice()))
 const signature = ref(format.value.note)
+const authors = ref<Author[]>(sides.map(() => ({ name: '' })))
+const ribbon = ref(false)
+const loading = ref([false, false])
+const photoErrors = ref(['', ''])
+const invalidName = computed(() => authors.value.findIndex(a => count(a.name) > 6))
+const personalError = computed(() => invalidName.value < 0 ? '' : sides[invalidName.value] + '侧署名最多 6 字')
+const busy = computed(() => loading.value.some(Boolean))
+
+async function choosePhoto(event: Event, index: number) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  input.value = ''
+  loading.value[index] = true
+  photoErrors.value[index] = ''
+  try {
+    authors.value[index].photo = await readAvatar(file)
+  } catch (error) {
+    photoErrors.value[index] = error instanceof Error ? error.message : '图片读取失败'
+  } finally {
+    loading.value[index] = false
+  }
+}
 const wide = ref(100)
 const tall = ref(100)
 const canvas = ref<HTMLCanvasElement>()
@@ -24,7 +48,8 @@ const layout = ref<Bubble[][]>([])
 const failure = ref('')
 const background = shallowRef<HTMLImageElement>()
 const noteError = computed(() => count(signature.value) > 14 ? '寄语最多 14 字，请稍微写短一些' : '')
-const ready = computed(() => !!background.value && layout.value.length === rows.value.length && !firstProblem.value && !noteError.value)
+const ready = computed(() => !!background.value && layout.value.length === rows.value.length &&
+  !busy.value && !personalError.value && !firstProblem.value && !noteError.value)
 const firstProblem = computed(() => {
   for (const [i, pair] of layout.value.entries()) {
     const j = pair.findIndex(bubble => !!bubble.problem)
@@ -53,13 +78,13 @@ function render() {
     return
   }
   layout.value = drawCard(ctx, background.value, style.value, rows.value, format.value.pairs,
-    noteError.value ? '寄语过长' : signature.value, wide.value / 100, tall.value / 100)
+    noteError.value ? '寄语过长' : signature.value, wide.value / 100, tall.value / 100, authors.value, ribbon.value)
   failure.value = ''
 }
 
 onMounted(loadArt)
 watch(style, loadArt)
-watch([background, rows, signature, wide, tall], render, { deep: true })
+watch([background, rows, signature, wide, tall, authors, ribbon], render, { deep: true })
 
 const personal = computed(() => signature.value !== format.value.note ||
   rows.value.some((row, i) => row.some((s, j) => s !== format.value.lines[i][j])))
@@ -86,12 +111,13 @@ function drawTrial() {
   const content = keeping.value && carried.value
   const f = candidate.value
   const result = drawCard(ctx, background.value, style.value, content || f.lines,
-    f.pairs, content ? (noteError.value ? '寄语过长' : signature.value) : f.note, wide.value / 100, tall.value / 100)
+    f.pairs, content ? (noteError.value ? '寄语过长' : signature.value) : f.note,
+    wide.value / 100, tall.value / 100, authors.value, ribbon.value)
   const problems = result.flat().filter(b => b.problem).length
   warning.value = keeping.value && !content ? '新树冠放不下原话，暂展示示例。请换更长的格式。'
     : problems ? '有 ' + problems + ' 个气泡待调整，原文会保留在输入框里。' : ''
 }
-watch([candidate, keeping, background], drawTrial)
+watch([candidate, keeping, background, authors], drawTrial, { deep: true })
 
 function confirmReplace() {
   return !personal.value || window.confirm('将替换正在编辑的对话，请确认已保存需要的内容。')
@@ -129,6 +155,12 @@ async function arrange() {
 
 function openCard() {
   if (failure.value) return loadArt()
+  if (personalError.value) {
+    const input = document.getElementById('author-' + invalidName.value)
+    const panel = input?.closest('details')
+    if (panel) panel.open = true
+    return input?.focus()
+  }
   if (firstProblem.value) {
     const { i, j } = firstProblem.value
     document.getElementById('line-' + i + '-' + j)?.focus()
@@ -163,11 +195,11 @@ function openCard() {
         </button>
         <div class="actions">
           <a class="edit-link" href="#editor">编辑对话 ↓</a>
-          <button type="button" class="gold" :disabled="!background && !failure" @click="openCard">{{ failure ? '重试' : !background ? '加载信纸中' : !ready ? '查看待修改处' : '预览并保存贺图' }}
+          <button type="button" class="gold" :disabled="busy || (!background && !failure)" @click="openCard">{{ failure ? '重试' : busy ? '读取头像中' : !background ? '加载信纸中' : !ready ? '查看待修改处' : '预览并保存贺图' }}
             <span aria-hidden="true">{{ !ready ? '→' : '↓' }}</span>
           </button>
-          <p aria-live="polite" :class="{ warning: firstProblem || noteError || failure }">
-            {{ failure || firstProblem?.message || noteError || '1080 × 1920 · PNG' }}
+          <p aria-live="polite" :class="{ warning: personalError || firstProblem || noteError || failure }">
+            {{ failure || personalError || firstProblem?.message || noteError || '1080 × 1920 · PNG' }}
           </p>
         </div>
       </section>
@@ -178,11 +210,32 @@ function openCard() {
           <button class="change" :disabled="!background" @click="openFormats">换格式 · 12 款 ↗</button>
         </div>
         <p class="guide">{{ groups[format.group] }} · {{ rows.length - 2 }} 层树冠 ＋ 2 层树干</p>
-        <div class="styles" aria-label="信纸画风">
-          <button v-for="s in styles" :key="s.name" :aria-pressed="style === s" @click="style = s">
+        <div v-for="simple in [false, true]" :key="String(simple)" class="styles" :aria-label="simple ? '简约信纸' : '插画信纸'">
+          <span>{{ simple ? '简约信纸' : '插画信纸' }}</span>
+          <button v-for="s in styles.filter(item => !!item.simple === simple)" :key="s.name" :aria-pressed="style === s" @click="style = s">
             <img :src="s.art" alt="">{{ s.name }}
           </button>
         </div>
+        <label class="ribbon"><input type="checkbox" v-model="ribbon">半透明绕树丝带</label>
+        <details class="people">
+          <summary>左右署名与头像 · 选填</summary>
+          <div class="authors">
+            <div v-for="(author, j) in authors" :key="j">
+              <label :for="'author-' + j">{{ sides[j] }}侧署名</label>
+              <input :id="'author-' + j" v-model="author.name" placeholder="最多 6 字" :aria-invalid="invalidName === j">
+              <label class="photo">
+                <img v-if="author.photo" :src="author.photo.src" alt="">
+                <span>{{ loading[j] ? '读取中' : author.photo ? '换头像' : '＋ 添加头像' }}</span>
+                <input type="file" accept="image/jpeg,image/png,image/webp" :disabled="loading[j]"
+                  :aria-label="sides[j] + '侧头像'" @change="choosePhoto($event, j)">
+              </label>
+              <button v-if="author.photo" class="text" :disabled="loading[j]"
+                @click="author.photo = undefined; photoErrors[j] = ''">移除头像</button>
+              <p class="warning" role="alert">{{ photoErrors[j] }}</p>
+            </div>
+          </div>
+          <p>头像居中裁成圆形，只在本机处理。换信纸和对话时保留双方署名与头像。</p>
+        </details>
         <details>
           <summary>微调树形</summary>
           <label>宽度<input type="range" min="92" max="108" v-model.number="wide">{{ wide }}%</label>
