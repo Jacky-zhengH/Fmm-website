@@ -38,3 +38,13 @@ a:hover { text-decoration: underline; }
 button:focus-visible { outline: none; }
 button:focus-visible span, a:focus-visible { outline: 3px solid #ffe281; outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { button span { transition: none; } }
+@media (min-aspect-ratio: 5/3) and (max-height: 479px) {
+  main { min-height: 320px; }
+  #scene { min-width: 192px; }
+  header { left: -84%; top: 21%; }
+  .date { font-size: 10px; }
+  h1 { font-size: 10cqw; }
+  p { font-size: 12px; letter-spacing: 0; }
+  button span { font-size: 13px; padding: 6px 14px; }
+  a { left: 130%; bottom: 10%; font-size: 13px; }
+}
