@@ -6,6 +6,13 @@
 
 ### P2 文字版待评审
 
+2026-12-24，`76e1666` 在同一 P2 开发分支和草稿 PR #9 增加「十二月笺」「松间初雪」「莓果针织」三款简约信纸。六种信纸均支持两侧分别署名、添加本地头像以及可选半透明丝带。头像仅在浏览器解码和居中裁剪。默认不带署名、头像或丝带。没有使用参考截图中的角色和姓名。
+
+- 构建和 16 项测试通过。Edge 在 320、390、1280 宽度复测原页面与工坊，检查本机生产构建的署名超长、错误图片提示、两侧头像添加与移除、切换格式保留资料、PNG 导出。另在桌面逐一验证三种简约信纸和 12 种字数格式的 36 种组合可生成图像。原纪念信倒计时、拆信、章节、静音和海报回归通过。微信真机长按仍待确认。
+- 本机样图见 `local-media/simple-styles.jpg`、`local-media/simple-samples.jpg` 和 `local-media/simple-compare.jpg`。头像为测试用示例。正式站仍为 P1，P2 待用户确认发布。
+
+### P2 初版记录
+
 2026-12-23，`codex/christmas-workshop` 的 `789244c` 已推送，关联 [Issue #8](https://github.com/Jacky-zhengH/Fmm-website/issues/8) 和 [草稿 PR #9](https://github.com/Jacky-zhengH/Fmm-website/pull/9)。[分支预览](https://codex-christmas-workshop.fmm-website.pages.dev/christmas/) 沿用 Access 保护，正式站仍为 P1。是否发布由用户确认。
 
 - `src/christmas/formats.ts` 提供四类 12 款模板与对应示例。支持逐格填、改写和粘贴自动排版。切换前可以试排，保留文字时不丢弃写过的树冠和树干。宽高及三款信纸可独立调整。画布加入吊签、贴纸和带邮戳的寄语便笺。没有引入微信或参考感谢信原图。
