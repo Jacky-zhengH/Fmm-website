@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#ae7882" stroke-opacity=".26" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="check" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#eda5b6" d="M0 0H20V20H0Z"/><path stroke="#fff" opacity=".52" stroke-width="8" d="M5 0V20M0 5H20"/>
+    </pattern>
+    <path id="spark" d="M0 -32Q3 -3 24 0Q3 3 0 32Q-3 3 -24 0Q-3 -3 0 -32"/>
+    <g id="seal" fill="none" stroke="#bf8a55" stroke-width="2">
+      <circle r="94"/><circle r="87" stroke-dasharray="3 5"/><circle r="63"/>
+      <path d="M0 -48L-19 -15H-10L-30 11H-16L-39 39H39L16 11H30L10 -15H19ZM0 39V54"/>
+      <path id="arc" d="M-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0" stroke="none"/>
+      <text font-family="Georgia,serif" font-size="18" letter-spacing="3" fill="#ac7341" stroke="none"><textPath xlink:href="#arc" textLength="462">CHRISTMAS POST · 25 DECEMBER · </textPath></text>
+    </g>
+  </defs>
+  <rect width="1080" height="1920" fill="#fff7f5"/>
+  <rect width="1080" height="1920" fill="url(#grid)"/>
+  <path d="M33 13V1907M1047 13V1907M13 33H1067M13 1887H1067M65 108H1015" fill="none" stroke="#8a5964" stroke-width="1.6"/>
+  <path d="M68 261H1012" fill="none" stroke="#b36f7e" stroke-width="2" stroke-dasharray="10 7"/>
+  <rect x="-50" y="56" width="213" height="47" transform="rotate(-42 55 76)" fill="url(#check)" opacity=".8"/>
+  <g font-family="Georgia,serif" fill="#713a4b">
+    <text x="159" y="84" font-size="24" letter-spacing="6">OUR DECEMBER</text>
+    <text x="1008" y="84" font-size="24" letter-spacing="4" text-anchor="end">12.24 — 12.25</text>
+    <text x="78" y="227" font-size="112" letter-spacing="10" font-family="Songti SC, SimSun, serif">圣诞<tspan fill="#39272f">来信</tspan></text>
+    <text x="598" y="209" font-size="40" font-style="italic" textLength="176" lengthAdjust="spacingAndGlyphs">Dear you,</text>
+    <text x="540" y="1850" text-anchor="middle" font-size="23" letter-spacing="7">MERRY CHRISTMAS</text>
+  </g>
+  <use xlink:href="#seal" transform="translate(907 216) rotate(16)"/>
+  <g fill="#b67d41">
+    <use xlink:href="#spark" transform="translate(356 325) scale(.48)"/>
+    <use xlink:href="#spark" transform="translate(714 317) scale(.58)"/>
+    <use xlink:href="#spark" transform="translate(114 807) scale(.65)"/>
+    <use xlink:href="#spark" transform="translate(930 638) scale(.7)"/>
+    <use xlink:href="#spark" transform="translate(850 1509) scale(.5)"/>
+  </g>
+  <g transform="translate(540 344)" fill="none" stroke="#ac435b" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0C-191 -123 -163 65 0 0C163 65 191 -123 0 0M-5 1Q-42 80 -151 33M5 1Q65 79 151 23" stroke-width="8"/>
+    <path d="M-7 5Q-38 53 -78 51M8 4Q45 65 101 54" stroke-width="3"/>
+  </g>
+  <g transform="translate(540 337)" stroke-linejoin="round">
+    <path d="M0 -67L20 -23L65 -20L32 12L40 55L0 33L-40 55L-32 12L-65 -20L-20 -23Z" stroke="#fffdf5" stroke-width="15" fill="#fffdf5"/>
+    <path d="M0 -67L20 -23L65 -20L32 12L40 55L0 33L-40 55L-32 12L-65 -20L-20 -23Z" stroke="#ad683c" stroke-width="5" fill="#ffda81"/>
+    <path d="M0 0V-67L20 -23ZM0 0L65 -20L32 12ZM0 0L40 55L0 33ZM0 0L-40 55L-32 12ZM0 0L-65 -20L-20 -23Z" fill="#d8984f"/>
+    <path d="M0 -67L-20 -23L0 0ZM0 0L20 -23L65 -20Z" fill="#fff1b8"/>
+    <use xlink:href="#spark" transform="scale(.57)" fill="#fffdf5"/>
+  </g>
+</svg>

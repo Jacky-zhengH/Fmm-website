@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <g id="pine">
+      <path d="M-3 0V-48H3V0ZM0 -257Q-11 -199 -37 -165L-23 -168Q-39 -131 -60 -105L-40 -108Q-57 -69 -83 -39Q-6 -26 83 -39Q57 -69 40 -108L60 -105Q39 -131 23 -168L37 -165Q11 -199 0 -257Z"/>
+      <path d="M0 -230V-36M-24 -181L0 -163L24 -181M-40 -131L0 -102L40 -131M-57 -77L0 -41L57 -77" stroke="#fffdf3" stroke-opacity=".61" fill="none" stroke-width="2"/>
+    </g>
+    <path id="spark" d="M0 -34Q2 -3 22 0Q2 3 0 34Q-2 3 -22 0Q-2 -3 0 -34"/>
+    <g id="ornament">
+      <path d="M0 -330V-49M-9 -45V-59H9V-45" stroke="#bb9059" stroke-width="3" fill="none"/>
+      <circle r="47"/>
+      <path d="M-45 -12H45M-45 12H45M-46 0L-35 -11L-23 0L-12 -11L0 0L12 -11L23 0L35 -11L46 0" fill="none" stroke="#fffae6" stroke-width="4"/>
+      <path d="M-20 -26Q0 -40 20 -26M-20 26Q0 40 20 26" fill="none" stroke="#fffae6" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="1080" height="1920" fill="#faf9ef"/>
+  <rect x="24" y="24" width="1032" height="1872" rx="5" fill="none" stroke="#326455" stroke-width="3"/>
+  <g fill="#c64636">
+    <use xlink:href="#ornament" transform="translate(92 202) scale(.72)"/>
+    <use xlink:href="#ornament" transform="translate(988 156) scale(.82)"/>
+    <text x="540" y="104" text-anchor="middle" font-size="26" letter-spacing="11" font-family="Georgia,serif">D E C   2 5</text>
+  </g>
+  <g fill="#185344" text-anchor="middle" font-family="Georgia,serif">
+    <text x="540" y="222" font-size="87" font-weight="bold" font-style="italic" textLength="744" lengthAdjust="spacingAndGlyphs">Merry Christmas</text>
+    <text x="540" y="1816" font-size="23" letter-spacing="9">PEACE &amp; JOY</text>
+  </g>
+  <g fill="#c18d42">
+    <use xlink:href="#spark" transform="translate(211 100) scale(.62)"/>
+    <use xlink:href="#spark" transform="translate(881 261) scale(.48)"/>
+    <use xlink:href="#spark" transform="translate(139 699) scale(.68)"/>
+    <use xlink:href="#spark" transform="translate(915 798) scale(.53)"/>
+    <path d="M540 262L558 313L614 315L570 349L585 402L540 371L495 402L510 349L466 315L522 313Z"/>
+    <path d="M540 262V340L466 315L510 349L540 340L495 402L540 371V340L585 402L570 349L540 340L614 315L558 313L540 340Z" fill="#f1c56b"/>
+    <path d="M351 342H436M644 342H729M462 274L483 291M618 274L597 291" stroke="#c18d42" stroke-width="3"/>
+  </g>
+  <path fill="#d5e5d9" d="M26 1650Q375 1878 1054 1647V1894H26Z"/>
+  <path fill="#edf2e9" d="M26 1809Q620 1679 1054 1781V1894H26Z"/>
+  <g fill="#8cb7a6">
+    <use xlink:href="#pine" transform="translate(172 1699) scale(.82)"/>
+    <use xlink:href="#pine" transform="translate(954 1645) scale(.9)"/>
+    <use xlink:href="#pine" transform="translate(876 1661) scale(.54)"/>
+  </g>
+  <g fill="#20604e">
+    <use xlink:href="#pine" transform="translate(107 1760) scale(.96 1.28)"/>
+    <use xlink:href="#pine" transform="translate(984 1750) scale(.86 1.05)"/>
+  </g>
+  <path d="M25 1755Q540 1939 1055 1732V1895H25Z" fill="#fffef7"/>
+  <path d="M25 1755Q540 1939 1055 1732" stroke="#94b3a9" fill="none" stroke-width="2"/>
+</svg>
