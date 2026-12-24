@@ -11,6 +11,7 @@ const rows = ref(format.value.lines.map(pair => pair.slice()))
 const signature = ref(format.value.note)
 const authors = ref<Author[]>(sides.map(() => ({ name: '' })))
 const ribbon = ref(false)
+const gift = ref(false)
 const loading = ref([false, false])
 const photoErrors = ref(['', ''])
 const invalidName = computed(() => authors.value.findIndex(a => count(a.name) > 6))
@@ -78,13 +79,13 @@ function render() {
     return
   }
   layout.value = drawCard(ctx, background.value, style.value, rows.value, format.value.pairs,
-    noteError.value ? '寄语过长' : signature.value, wide.value / 100, tall.value / 100, authors.value, ribbon.value)
+    noteError.value ? '寄语过长' : signature.value, wide.value / 100, tall.value / 100, authors.value, ribbon.value, gift.value)
   failure.value = ''
 }
 
 onMounted(loadArt)
 watch(style, loadArt)
-watch([background, rows, signature, wide, tall, authors, ribbon], render, { deep: true })
+watch([background, rows, signature, wide, tall, authors, ribbon, gift], render, { deep: true })
 
 const personal = computed(() => signature.value !== format.value.note ||
   rows.value.some((row, i) => row.some((s, j) => s !== format.value.lines[i][j])))
@@ -112,7 +113,7 @@ function drawTrial() {
   const f = candidate.value
   const result = drawCard(ctx, background.value, style.value, content || f.lines,
     f.pairs, content ? (noteError.value ? '寄语过长' : signature.value) : f.note,
-    wide.value / 100, tall.value / 100, authors.value, ribbon.value)
+    wide.value / 100, tall.value / 100, authors.value, ribbon.value, gift.value)
   const problems = result.flat().filter(b => b.problem).length
   warning.value = keeping.value && !content ? '新树冠放不下原话，暂展示示例。请换更长的格式。'
     : problems ? '有 ' + problems + ' 个气泡待调整，原文会保留在输入框里。' : ''
@@ -217,6 +218,11 @@ function openCard() {
           </button>
         </div>
         <label class="ribbon"><input type="checkbox" v-model="ribbon">半透明绕树丝带</label>
+        <div class="gift">
+          <label><input type="checkbox" v-model="gift">附上小芙的圣诞邮票</label>
+          <a href="/christmas/2026/" target="_blank" rel="noopener">预览礼物 ↗</a>
+        </div>
+        <p v-if="gift" class="gift-info">扫码可拆礼物。所有邮票都通往同一个动画，二维码不含你的对话和头像。</p>
         <details class="people">
           <summary>左右署名与头像 · 选填</summary>
           <div class="authors">

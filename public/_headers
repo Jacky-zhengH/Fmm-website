@@ -12,6 +12,9 @@
 /christmas/
   Cache-Control: no-cache
 
+/christmas/2026/
+  Cache-Control: no-cache
+
 /memories/nemu-200/preview/
   Cache-Control: no-cache
 

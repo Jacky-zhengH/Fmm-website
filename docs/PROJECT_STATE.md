@@ -4,7 +4,19 @@
 
 ## 圣诞工坊与简版主页
 
-### P2 文字版待评审
+### 圣诞小芙特别篇待验收
+
+2026-12-24，分支 `codex/xiaofu-christmas-gift`，关联 [Issue #10](https://github.com/Jacky-zhengH/Fmm-website/issues/10) 和 [草稿 PR #11](https://github.com/Jacky-zhengH/Fmm-website/pull/11)。`cbfbdcf` 新增 `/christmas/2026/` 及 `src/gift/`，使用获准公开的三张桌宠表情副本，单独绘制帽子、雪景、礼盒和星星。点击播放约五秒，可重播，无日期限制。`accc33d` 增加横屏适配、工坊预览和六款信纸共用的可选邮票。二维码固定指向正式站，无个人数据。
+
+- Cloudflare 已部署 [分支预览](https://codex-xiaofu-christmas-gift.fmm-website.pages.dev/christmas/2026/)，匿名访问受 Access 保护。正式站仍为 P2，扫码暂时显示主页。待用户确认发布后复查正式页直达、微信长按识别与保存。
+- 本机生产构建和 18 项测试通过。Edge 检查 320、390、横屏 820 和 1280 宽度，覆盖直达刷新、点礼盒、重复点击、键盘重播、减少动态效果。6 款信纸 × 12 款格式开启邮票与丝带生成画布，抽查双署名、头像、空寄语和 14 字寄语。OpenCV 从 6 张 1080 × 1920 PNG 及各自宽 720、540 的模拟压缩图读出同一目标。开发环境回归主页、纪念信解封边界、章节、静音按钮与三种海报尺寸，模拟媒体播放，未试听。
+- 本机 `local-media/` 保留 `xiaofu-christmas.html`（断网试玩通过）、`xiaofu-gift.mp4`、`xiaofu-gift.gif`、`gift-stamps.jpg` 和 `stamp-card3.png` 等样图。原始桌宠项目未改动。
+
+### P2 文字版已公开
+
+2026-12-24，用户确认后 [PR #9](https://github.com/Jacky-zhengH/Fmm-website/pull/9) 已合并到 `main` 的 `523af54`，与 `d8d8c01` 文件树相同。[正式主页](https://fmm-website.pages.dev/) 和 [工坊](https://fmm-website.pages.dev/christmas/) 无需登录。上线时已在 390、1280 宽度检查主页、工坊、原纪念信、十二月笺、丝带、署名和 1080 × 1920 下载，见本机 `local-media/p2-live.cjs` 与 `local-media/p2-live.png`。手写及挂件树留待后续。
+
+### P2 文字版评审记录
 
 2026-12-24，`8451579` 在 P2 草稿 PR #9 补回「十二月笺」金色树顶星。六款信纸在 `src/christmas/ribbon.ts` 各自设置丝带正反面、织纹、折角位置和绕法，画在对话下层，短树增加一次回绕。默认关闭，星星始终保留。
 

@@ -6,6 +6,7 @@ import pines from './art/pines.svg'
 import berry from './art/berry.svg'
 import { drawAuthor, type Author } from './personal'
 import { drawRibbon } from './ribbon'
+import { drawStamp } from './stamp'
 import { margins, note, ruledNote } from './journal'
 import { layout, width, height } from './tree'
 
@@ -29,11 +30,13 @@ export function measureInk(ctx: Pen) {
 }
 
 export function drawCard(ctx: Pen, background: HTMLImageElement, style: Style, rows: string[][],
-  pairs: number[][], signature: string, wide: number, tall: number, authors: Author[], ribbon: boolean) {
+  pairs: number[][], signature: string, wide: number, tall: number, authors: Author[], ribbon: boolean,
+  withGift = false) {
   const bubbles = layout(rows, measureInk(ctx), pairs, wide)
   // Leave clearance between the topper and the note at every height.
-  const step = 1065 * tall / (rows.length - 1)
-  const ys = rows.map((_, i) => 1000 + (i - (rows.length - 1) / 2) * step)
+  const step = (withGift ? 980 : 1065) * tall / (rows.length - 1)
+  const center = withGift ? 967 : 1000
+  const ys = rows.map((_, i) => center + (i - (rows.length - 1) / 2) * step)
   const half = Math.min(54, step * .392)
   ctx.save()
   ctx.drawImage(background, 0, 0, width, height)
@@ -45,7 +48,7 @@ export function drawCard(ctx: Pen, background: HTMLImageElement, style: Style, r
   const folds = ribbon ? drawRibbon(ctx, ys, widths, style.ribbon) : []
   if (!style.simple) {
     margins(ctx, ys, widths, style.art === night, style.art === paper,
-      authors.map(a => Boolean(a.name.trim() || a.photo)), folds)
+      authors.map(a => Boolean(a.name.trim() || a.photo)), folds, withGift)
   }
   authors.forEach((author, side) => drawAuthor(ctx, author, !!side, style.ink, style.gold))
   ctx.save()
@@ -100,7 +103,8 @@ export function drawCard(ctx: Pen, background: HTMLImageElement, style: Style, r
         x + bubble.width / 2, y + 2, bubble.width - 22)
     })
   })
-  if (!style.simple) note(ctx, signature, style.accent)
+  if (withGift) drawStamp(ctx, style, signature)
+  else if (!style.simple) note(ctx, signature, style.accent)
   else if (signature.trim()) {
     if (style.art === december) ruledNote(ctx)
     ctx.fillStyle = style.art === berry ? style.accent : style.ink
